@@ -15,7 +15,7 @@ services:
     restart: unless-stopped
 
   app:
-    image: ghcr.io/vencislavmusov/devops:${IMAGE_TAG:-latest}
+    image: ghcr.io/vencislavmusov/devops:${APP_TAG:-latest}
     ports:
       - "8000:8000"
     environment:
