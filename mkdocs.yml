@@ -17,6 +17,7 @@ nav:
     - adr/0001-record-architecture-decisions.md
     - adr/0002-database-for-lab-4.md
     - adr/0003-service-hosting.md
+    - adr/0004-postgresql-with-compose.md
 markdown_extensions:
   - tables
   - admonition
