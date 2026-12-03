@@ -52,7 +52,7 @@ jobs:
           for _ in $(seq 1 20); do curl -fs localhost:8000/health && exit 0; sleep 1; done
           docker logs app; exit 1
       - name: Scan for vulnerabilities
-        run: docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasecurity/trivy:latest image --severity CRITICAL --ignore-unfixed --exit-code 1 "$IMAGE:${{ github.sha }}"
+        run: docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --severity CRITICAL --ignore-unfixed --exit-code 1 "$IMAGE:${{ github.sha }}"
       - name: Push to GitHub Container Registry
         if: github.event_name == 'push'
         run: |
