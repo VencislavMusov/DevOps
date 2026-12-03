@@ -27,16 +27,42 @@
     docker stop notes-api
     docker rm notes-api
 
+## Стартиране с Compose
+
+Подготовка на променливите на средата:
+
+    cp .env.example .env
+
+Изграждане и стартиране на приложението заедно с базата данни PostgreSQL:
+
+    docker compose up -d --build
+
+Проверка на статуса и логовете на услугите:
+
+    docker compose ps
+    docker compose logs -f app
+
+Стартиране с допълнителен профил `tools` (Adminer на порт 8081):
+
+    docker compose --profile tools up -d
+
+Спиране на услугите:
+
+    docker compose down
+    docker compose down -v
+
+**Разлика между `docker compose down` и `docker compose down -v`:**
+- `docker compose down` спира и премахва контейнерите и мрежата на проекта, но **запазва** именувания volume (`pgdata`), така че бележките в PostgreSQL остават при следващо стартиране.
+- `docker compose down -v` премахва контейнерите, мрежата **и именуваните volumes**, което изтрива всички записани данни в базата данни.
+
 ## Check that it works / Проверка, че работи
 
-    curl -i http://localhost:8000/health
+    curl -i http://localhost:8000/ready
 
-## Run the tests / Тестове
-
-    pytest
+## Run the tests / Тестовеpytest
     ruff check .
 
 ## When something breaks / Когато нещо се счупи
 
-    docker logs --tail 50 notes-api
-    docker ps -a
+    docker compose logs --tail 50 app db
+    docker compose ps

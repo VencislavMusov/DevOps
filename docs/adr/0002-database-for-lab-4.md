@@ -1,6 +1,6 @@
 # 0002. База данни за Упражнение 4
 
-**Status / Статус:** Accepted
+**Status / Статус:** Superseded by [0004](0004-postgresql-with-compose.md)
 
 ## Context / Контекст
 
