@@ -1,22 +1,42 @@
 # Runbook
 
-> Fill in every TODO with exact commands. / Попълнете всяко TODO с точни команди.
-
 ## Start locally / Локално стартиране
 
-npm install
-npm run dev
+    python -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
+    uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+## Стартиране с Docker
+
+Изграждане на образа:
+
+    docker build -t notes-api:0.3.0 .
+
+Стартиране на контейнера във фонов режим на порт 8000:
+
+    docker run -d --name notes-api -p 8000:8000 notes-api:0.3.0
+
+Преглед на логовете и статуса (проверка за healthy):
+
+    docker logs -f notes-api
+    docker inspect --format '{{.State.Health.Status}}' notes-api
+
+Спиране и премахване на контейнера:
+
+    docker stop notes-api
+    docker rm notes-api
 
 ## Check that it works / Проверка, че работи
 
-curl -I http://localhost:9000
+    curl -i http://localhost:8000/health
 
 ## Run the tests / Тестове
 
-npm test
+    pytest
+    ruff check .
 
 ## When something breaks / Когато нещо се счупи
 
-npm run logs # или преглед на конзолата, където върви npm run dev
-lsof -i :9000
-rm -rf node_modules package-lock.json && npm install
+    docker logs --tail 50 notes-api
+    docker ps -a
