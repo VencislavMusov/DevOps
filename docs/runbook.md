@@ -20,7 +20,7 @@
 Преглед на логовете и статуса (проверка за healthy):
 
     docker logs -f notes-api
-    docker inspect --format '{{.State.Health.Status}}' notes-api
+    docker inspect --format "{{.State.Health.Status}}" notes-api
 
 Спиране и премахване на контейнера:
 
